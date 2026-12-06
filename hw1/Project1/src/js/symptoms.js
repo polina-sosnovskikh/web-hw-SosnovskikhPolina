@@ -18,7 +18,7 @@ export function renderSymptomsAccordion() {
             return `
                 <div class="symptom-category" data-category="${category.category}">
                     <button class="symptom-category__header ${isExpanded ? 'symptom-category__header--active' : ''}" type="button">
-                        <span class="symptom-category__arrow">${isExpanded ? '▼' : '▶'}</span>
+                        <span class="symptom-category__arrow">${isExpanded ? '▼\uFE0E' : '▶\uFE0E'}</span>
                         <span class="symptom-category__name">${category.category}</span>
                     </button>
                     ${
@@ -27,17 +27,18 @@ export function renderSymptomsAccordion() {
                                 ${category.items
                                     .map(
                                         (item) => `
-                                    <label class="symptom-item">
-                                        <input 
-                                            type="checkbox" 
-                                            class="symptom-item__checkbox" 
-                                            data-id="${item.id}" 
-                                            data-name="${item.name}" 
-                                            data-category="${category.category}"
-                                            ${selectedSymptoms.includes(item.id) ? 'checked' : ''}
-                                        >
-                                        <span class="symptom-item__name">${item.name}</span>
-                                    </label>
+                                   <div class="symptom-item" data-symptom-id="${item.id}">
+    <input 
+        type="checkbox" 
+        class="symptom-item__checkbox" 
+        id="symptom-${item.id}"
+        data-id="${item.id}" 
+        data-name="${item.name}" 
+        data-category="${category.category}"
+        ${selectedSymptoms.includes(item.id) ? 'checked' : ''}
+    >
+    <span class="symptom-item__name">${item.name}</span>
+</div>
                                 `
                                     )
                                     .join('')}
@@ -71,7 +72,7 @@ function attachCheckboxHandlers() {
     checkboxes.forEach((checkbox) => {
         checkbox.addEventListener('change', (e) => {
             const symptomId = e.target.dataset.id;
-            const viewDate = getViewDate(); // Используем просматриваемую дату
+            const viewDate = getViewDate();
             const dayData = getDayData(viewDate);
             const symptoms = dayData.symptoms || [];
 
@@ -88,8 +89,24 @@ function attachCheckboxHandlers() {
                 dayData.symptoms = symptoms;
             }
             
-            saveDayData(viewDate, { symptoms: dayData.symptoms }); // Сохраняем за нужную дату
+            saveDayData(viewDate, { symptoms: dayData.symptoms });
             renderTodaySymptoms();
+        });
+    });
+
+    // Обработчик клика на всю строку (вместо label)
+    const symptomItems = document.querySelectorAll('.symptom-item');
+    symptomItems.forEach((item) => {
+        item.addEventListener('click', (e) => {
+            // Если кликнули не по чекбоксу — переключаем его программно
+            if (!e.target.classList.contains('symptom-item__checkbox')) {
+                e.preventDefault();
+                const checkbox = item.querySelector('.symptom-item__checkbox');
+                if (checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                    checkbox.dispatchEvent(new Event('change'));
+                }
+            }
         });
     });
 }

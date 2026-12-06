@@ -69,6 +69,21 @@ body {
   line-height: 1.5;
 }
 
+/* Глобальный сброс стилей iOS для кнопок */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Сброс синего цвета ссылок и кнопок на iOS */
+a, button {
+  -webkit-text-fill-color: var(--чёрный);
+}
+
 /* ========================================
    MAIN - HEADER & NAVIGATION
    ======================================== */
@@ -484,10 +499,10 @@ body {
 .post__avatar--m { background-color: var(--жёлтый); color: var(--чёрный); }
 .post__avatar--e { background-color: var(--красный); }
 .post__meta { flex: 1; min-width: 0; }
-.post__author { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-.post__time { font-size: 14px; color: var(--серый-темнее); opacity: 0.7; }
+.post__author { font-size: 16px; font-weight: 600; margin-bottom: 4px; font-family: 'Montserrat', sans-serif ;}
+.post__time { font-size: 14px; color: var(--серый-темнее); opacity: 0.7; font-family: 'Montserrat', sans-serif ;}
 .post__content { margin-bottom: var(--отступ-средний); }
-.post__text { font-size: 15px; line-height: 1.6; word-wrap: break-word; }
+.post__text { font-size: 15px; line-height: 1.6; word-wrap: break-word; font-family: 'Montserrat', sans-serif ; }
 .post__actions { display: flex; align-items: center; gap: var(--отступ-средний); padding-top: var(--отступ-средний); border-top: 1px solid var(--серый); flex-wrap: wrap; }
 
 .post__like-btn, .post__comment-btn {
@@ -827,8 +842,19 @@ body {
 .rating-section-main__header { margin-bottom: var(--отступ-средний); }
 .rating-section-main__title { font-family: 'Bimbo_num', cursive; font-size: 18px; margin: 0; }
 .rating-section-main__content { display: flex; flex-direction: column; align-items: center; gap: var(--отступ-большой); }
-.rating-scale { width: 100%; }
-.rating-labels { display: flex; justify-content: space-between; width: 100%; margin-bottom: var(--отступ-средний); font-size: 14px; opacity: 0.7; padding: 0 24px; box-sizing: border-box; }
+.rating-scale { width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; }
+.rating-labels {   display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  opacity: 0.7;
+  padding: 0 4px;
+  box-sizing: border-box; }
 .rating-buttons {  display: flex; justify-content: center; gap: 12px; flex-wrap: nowrap; width: 100%; max-width: 320px; margin: 0 auto; }
 .rating-btn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; border: none; font-family: 'Montserrat', sans-serif; border-radius: var(--радиус-круг); background-color: var(--белый); font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.2s; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0;}
 .rating-btn:hover { transform: scale(1.1); }
@@ -1786,4 +1812,580 @@ body {
 datalist {
     position: absolute;
     z-index: 100;
+}
+
+/* Сообщение после оценки */
+.rating-saved-message {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: var(--серый-темнее);
+  text-align: center;
+  margin-top: 8px;
+  opacity: 0.7;
+  line-height: 1.3;
+  max-width: 280px;
+  padding: 0 16px;
+}
+
+/* Неактивная кнопка */
+.rating-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Неактивное состояние опроса */
+.survey--disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.survey--disabled .survey__rating-btn,
+.survey--disabled .survey__checkbox-input,
+.survey--disabled .survey__submit-btn {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Сообщение после прохождения опроса */
+.survey__completed-message {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: var(--серый-темнее);
+    text-align: center;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background-color: var(--прозрачный-желтый);
+    border-radius: var(--радиус-маленький);
+    line-height: 1.4;
+    display: none;
+}
+
+.survey__completed-message[style*="display: block"] {
+    display: block !important;
+}
+
+@media (max-width: 768px) {
+  .medication-add-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .medication-add-form__time {
+    width: 100%;
+    max-width: 140px;   /* ← ограничиваем ширину */
+    text-align: center;
+  }
+
+  .medication-add-form__btn {
+    width: 100%;
+  }
+}
+
+/* Исправление отступов на мобильных для настроек */
+@media (max-width: 768px) {
+  .main {
+    padding: 16px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .settings-profile,
+  .settings-interact {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Карточки настроек на всю ширину */
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Исправление кнопок в модалке настроек на мобильных */
+@media (max-width: 768px) {
+  .settings-modal__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .settings-modal__btn {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: var(--радиус-средний, 12px);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 1px solid var(--серый, #cbd5e1);
+  }
+
+  .settings-modal__btn--cancel {
+    background-color: var(--белый, #fff);
+    color: var(--чёрный, #454e4a);
+    border: 1px solid var(--серый, #cbd5e1);
+  }
+
+  .settings-modal__btn--confirm {
+    background-color: var(--мятный, #5ed6a2);
+    color: var(--белый, #fff);
+    border: none;
+  }
+
+  /* Фикс для инпута в модалке */
+  .settings-modal__input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--мятный, #5ed6a2);
+    border-radius: var(--радиус-средний, 12px);
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+  }
+}
+
+/* Увеличиваем область клика toggle на мобильных */
+@media (max-width: 768px) {
+    .toggle {
+        min-width: 50px;
+        min-height: 28px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    
+    .toggle__input {
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    
+    .toggle__slider {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+}
+
+/* Убираем синий цвет у toggle на iOS */
+.toggle__input:checked + .toggle__slider {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* ========================================
+   ФИКС iOS-СИНЕГО ЦВЕТА (ТОЧЕЧНЫЙ, БЕЗ ПОЛОМКИ ЧЕКБОКСОВ)
+   ======================================== */
+
+/* Ссылки — наследуют цвет, не синие */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Чекбоксы — НЕ трогаем appearance, используем accent-color */
+input[type="checkbox"] {
+  accent-color: var(--мятный);
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+/* Только проблемные инпуты — убираем iOS-синий */
+input[type="time"],
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-text-fill-color: var(--чёрный);
+  color: var(--чёрный);
+}
+
+/* Placeholder — серый */
+input::placeholder,
+textarea::placeholder {
+  -webkit-text-fill-color: var(--серый-темнее);
+  opacity: 0.6;
+}
+
+/* Кнопки — наследуют цвет, убираем только iOS-подсветку */
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Конкретные кнопки, которые становятся синими на iOS — явный цвет */
+.survey__submit-btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+.map-controls__btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+.map-controls__btn--geo {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+/* Кнопки рейтинга в опросе — чёрный текст */
+.survey__rating-btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+/* Активные кнопки рейтинга — белый текст на цветном фоне */
+.survey__rating-btn--active.survey__rating-btn--mint {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+.survey__rating-btn--active.survey__rating-btn--red {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+.survey__rating-btn--active.survey__rating-btn--yellow {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+/* Кнопки отмены/подтверждения в модалках */
+.settings-modal__btn--cancel {
+  color: var(--серый-темнее) !important;
+  -webkit-text-fill-color: var(--серый-темнее) !important;
+}
+
+.settings-modal__btn--confirm {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+/* Убираем синий цвет выделенного текста на iOS */
+::selection {
+  background: var(--прозрачный-мятный);
+  color: var(--чёрный);
+}
+
+::-moz-selection {
+  background: var(--прозрачный-мятный);
+  color: var(--чёрный);
+}
+
+/* ========================================
+   ФИКС СТРАНИЦЫ НАСТРОЕК НА МОБИЛЬНЫХ
+   ======================================== */
+
+@media (max-width: 768px) {
+  .main {
+    padding: 16px !important;
+    max-width: 100% !important;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  .settings-profile,
+  .settings-interact {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .profile {
+    padding: 24px 16px;
+  }
+
+  .profile__avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile__name {
+    font-size: 24px;
+  }
+
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    padding: 16px;
+  }
+
+  .settings-menu__item {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .settings-menu__label {
+    min-width: 120px;
+    font-size: 14px;
+  }
+
+  .survey__rating-wrapper {
+    grid-template-columns: repeat(5, 44px);
+    gap: 8px;
+  }
+
+  .survey__rating-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .contact-support__item {
+    flex-wrap: nowrap;
+  }
+
+  .contact-support__item-content {
+    min-width: 150px;
+  }
+
+  .logout-btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 375px) {
+  .main {
+    padding: 12px !important;
+  }
+
+  .settings-grid {
+    gap: 12px !important;
+  }
+
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    padding: 12px;
+  }
+
+  .profile__avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile__name {
+    font-size: 20px;
+  }
+
+  .survey__rating-wrapper {
+    grid-template-columns: repeat(5, 40px);
+    gap: 6px;
+  }
+
+  .survey__rating-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* ========================================
+   ФИКС ЧЕКБОКСОВ СИМПТОМОВ НА iOS
+   ======================================== */
+
+/* Родитель — не даёт чекбоксу растянуть себя */
+.symptom-item {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Сам чекбокс — убираем системный рендер iOS */
+.symptom-item__checkbox {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid var(--серый) !important;
+  border-radius: 4px !important;
+  background-color: var(--белый) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  outline: none !important;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Состояние "отмечено" — мятный фон */
+.symptom-item__checkbox:checked {
+  background-color: var(--мятный) !important;
+  border-color: var(--мятный) !important;
+}
+
+/* Галочка через псевдоэлемент */
+.symptom-item__checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--белый);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Убираем синий outline при фокусе на iOS */
+.symptom-item__checkbox:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.symptom-item__checkbox:focus-visible {
+  outline: 2px solid var(--мятный) !important;
+  outline-offset: 2px;
+}
+
+/* То же самое для чекбоксов опроса (survey) */
+.survey__checkbox-input {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid var(--серый) !important;
+  border-radius: 4px !important;
+  background-color: var(--белый) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.survey__checkbox-input:checked {
+  background-color: var(--мятный) !important;
+  border-color: var(--мятный) !important;
+}
+
+.survey__checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--белый);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.survey__checkbox-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Чекбоксы в лекарствах — тоже фиксим */
+.medication-item__checkbox {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.medication-item__input {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Убираем label-поведение и системную подсветку iOS */
+.symptom-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  touch-action: manipulation !important;
+  position: relative !important;
+}
+
+/* Текст внутри — можно выделять */
+.symptom-item__name {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  flex: 1 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Родительские контейнеры — обрезают всё */
+.symptom-category__items {
+  overflow: hidden !important;
+  padding: 8px !important;
+}
+
+.symptom-category {
+  overflow: hidden !important;
+  border-radius: 8px !important;
+}
+
+.symptoms-accordion {
+  overflow: hidden !important;
+}
+
+.symptoms-section {
+  overflow: hidden !important;
+  border-radius: var(--радиус-большой) !important;
 }

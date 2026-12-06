@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-  "start": "parcel ./hw1/Project1/src/pages/*.html --open",
-  "build": "parcel build ./hw1/Project1/src/pages/*.html"
-},
+    "start": "parcel ./hw1/Project1/src/pages/*.html --open",
+    "build": "parcel build ./hw1/Project1/src/pages/*.html --public-url ./",
+    "deploy": "gh-pages -d dist"
+  },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "parcel": "^2.16.4"
   }
 }
