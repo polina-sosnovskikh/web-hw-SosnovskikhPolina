@@ -1985,53 +1985,99 @@ datalist {
 }
 
 /* ========================================
-   ФИКС СИНЕГО ЦВЕТА НА iOS (ДОБАВИТЬ В КОНЕЦ ФАЙЛА)
+   ФИКС iOS-СИНЕГО ЦВЕТА (ТОЧЕЧНЫЙ, БЕЗ ПОЛОМКИ ЧЕКБОКСОВ)
    ======================================== */
 
-/* Все ссылки — чёрные, не синие */
+/* Ссылки — наследуют цвет, не синие */
 a {
-  color: var(--чёрный) !important;
-  -webkit-text-fill-color: var(--чёрный) !important;
+  color: inherit;
   text-decoration: none;
 }
 
-/* Все инпуты — чёрный текст, не синий */
-input,
-textarea,
-select {
-  color: var(--чёрный) !important;
-  -webkit-text-fill-color: var(--чёрный) !important;
-  -webkit-appearance: none;
-  appearance: none;
+/* Чекбоксы — НЕ трогаем appearance, используем accent-color */
+input[type="checkbox"] {
+  accent-color: var(--мятный);
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
 }
 
-/* Специально для input[type="time"] — убираем синий на iOS */
-input[type="time"] {
-  color: var(--чёрный) !important;
-  -webkit-text-fill-color: var(--чёрный) !important;
+/* Только проблемные инпуты — убираем iOS-синий */
+input[type="time"],
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
   -webkit-appearance: none;
   appearance: none;
-  background-color: var(--белый);
+  -webkit-text-fill-color: var(--чёрный);
+  color: var(--чёрный);
 }
 
-/* Placeholder — серый, не синий */
+/* Placeholder — серый */
 input::placeholder,
 textarea::placeholder {
-  color: var(--серый-темнее) !important;
-  -webkit-text-fill-color: var(--серый-темнее) !important;
+  -webkit-text-fill-color: var(--серый-темнее);
   opacity: 0.6;
 }
 
-/* Все кнопки — чёрный текст */
+/* Кнопки — наследуют цвет, убираем только iOS-подсветку */
 button {
-  color: var(--чёрный) !important;
-  -webkit-text-fill-color: var(--чёрный) !important;
+  -webkit-tap-highlight-color: transparent;
   -webkit-appearance: none;
   appearance: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
-/* Убираем синий цвет у выделенного текста на iOS */
+/* Конкретные кнопки, которые становятся синими на iOS — явный цвет */
+.survey__submit-btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+.map-controls__btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+.map-controls__btn--geo {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+/* Кнопки рейтинга в опросе — чёрный текст */
+.survey__rating-btn {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+/* Активные кнопки рейтинга — белый текст на цветном фоне */
+.survey__rating-btn--active.survey__rating-btn--mint {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+.survey__rating-btn--active.survey__rating-btn--red {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+.survey__rating-btn--active.survey__rating-btn--yellow {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+}
+
+/* Кнопки отмены/подтверждения в модалках */
+.settings-modal__btn--cancel {
+  color: var(--серый-темнее) !important;
+  -webkit-text-fill-color: var(--серый-темнее) !important;
+}
+
+.settings-modal__btn--confirm {
+  color: var(--белый) !important;
+  -webkit-text-fill-color: var(--белый) !important;
+}
+
+/* Убираем синий цвет выделенного текста на iOS */
 ::selection {
   background: var(--прозрачный-мятный);
   color: var(--чёрный);
@@ -2047,20 +2093,17 @@ button {
    ======================================== */
 
 @media (max-width: 768px) {
-  /* Основной контейнер */
   .main {
     padding: 16px !important;
     max-width: 100% !important;
   }
 
-  /* Сетка настроек — одна колонка */
   .settings-grid {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
     width: 100% !important;
   }
 
-  /* Левая и правая колонки — на всю ширину */
   .settings-profile,
   .settings-interact {
     width: 100% !important;
@@ -2070,7 +2113,6 @@ button {
     gap: 16px;
   }
 
-  /* Карточки настроек — на всю ширину */
   .profile,
   .allergens,
   .settings-menu,
@@ -2082,7 +2124,6 @@ button {
     margin: 0;
   }
 
-  /* Профиль — центрирование */
   .profile {
     padding: 24px 16px;
   }
@@ -2096,17 +2137,10 @@ button {
     font-size: 24px;
   }
 
-  /* Аллергены */
-  .allergens {
-    padding: 16px;
-  }
-
-  .allergens__list {
-    flex-wrap: wrap;
-  }
-
-  /* Меню настроек */
-  .settings-menu {
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
     padding: 16px;
   }
 
@@ -2120,11 +2154,6 @@ button {
     font-size: 14px;
   }
 
-  /* Опрос */
-  .survey {
-    padding: 16px;
-  }
-
   .survey__rating-wrapper {
     grid-template-columns: repeat(5, 44px);
     gap: 8px;
@@ -2136,11 +2165,6 @@ button {
     font-size: 16px;
   }
 
-  /* Контакты */
-  .contact-support {
-    padding: 16px;
-  }
-
   .contact-support__item {
     flex-wrap: nowrap;
   }
@@ -2149,14 +2173,12 @@ button {
     min-width: 150px;
   }
 
-  /* Кнопка выхода */
   .logout-btn {
     width: 100%;
     padding: 12px;
   }
 }
 
-/* Для очень маленьких экранов */
 @media (max-width: 375px) {
   .main {
     padding: 12px !important;
