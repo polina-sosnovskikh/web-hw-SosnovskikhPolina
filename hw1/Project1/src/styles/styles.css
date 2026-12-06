@@ -81,7 +81,7 @@ input[type="reset"] {
 
 /* Сброс синего цвета ссылок и кнопок на iOS */
 a, button {
-  -webkit-tap-highlight-color: var(--чёрный);
+  -webkit-text-fill-color: var(--чёрный);
 }
 
 /* ========================================
@@ -1982,4 +1982,215 @@ datalist {
 .toggle__input:checked + .toggle__slider {
     -webkit-appearance: none;
     appearance: none;
+}
+
+/* ========================================
+   ФИКС СИНЕГО ЦВЕТА НА iOS (ДОБАВИТЬ В КОНЕЦ ФАЙЛА)
+   ======================================== */
+
+/* Все ссылки — чёрные, не синие */
+a {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+  text-decoration: none;
+}
+
+/* Все инпуты — чёрный текст, не синий */
+input,
+textarea,
+select {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Специально для input[type="time"] — убираем синий на iOS */
+input[type="time"] {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--белый);
+}
+
+/* Placeholder — серый, не синий */
+input::placeholder,
+textarea::placeholder {
+  color: var(--серый-темнее) !important;
+  -webkit-text-fill-color: var(--серый-темнее) !important;
+  opacity: 0.6;
+}
+
+/* Все кнопки — чёрный текст */
+button {
+  color: var(--чёрный) !important;
+  -webkit-text-fill-color: var(--чёрный) !important;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Убираем синий цвет у выделенного текста на iOS */
+::selection {
+  background: var(--прозрачный-мятный);
+  color: var(--чёрный);
+}
+
+::-moz-selection {
+  background: var(--прозрачный-мятный);
+  color: var(--чёрный);
+}
+
+/* ========================================
+   ФИКС СТРАНИЦЫ НАСТРОЕК НА МОБИЛЬНЫХ
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* Основной контейнер */
+  .main {
+    padding: 16px !important;
+    max-width: 100% !important;
+  }
+
+  /* Сетка настроек — одна колонка */
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  /* Левая и правая колонки — на всю ширину */
+  .settings-profile,
+  .settings-interact {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Карточки настроек — на всю ширину */
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  /* Профиль — центрирование */
+  .profile {
+    padding: 24px 16px;
+  }
+
+  .profile__avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile__name {
+    font-size: 24px;
+  }
+
+  /* Аллергены */
+  .allergens {
+    padding: 16px;
+  }
+
+  .allergens__list {
+    flex-wrap: wrap;
+  }
+
+  /* Меню настроек */
+  .settings-menu {
+    padding: 16px;
+  }
+
+  .settings-menu__item {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .settings-menu__label {
+    min-width: 120px;
+    font-size: 14px;
+  }
+
+  /* Опрос */
+  .survey {
+    padding: 16px;
+  }
+
+  .survey__rating-wrapper {
+    grid-template-columns: repeat(5, 44px);
+    gap: 8px;
+  }
+
+  .survey__rating-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  /* Контакты */
+  .contact-support {
+    padding: 16px;
+  }
+
+  .contact-support__item {
+    flex-wrap: nowrap;
+  }
+
+  .contact-support__item-content {
+    min-width: 150px;
+  }
+
+  /* Кнопка выхода */
+  .logout-btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 375px) {
+  .main {
+    padding: 12px !important;
+  }
+
+  .settings-grid {
+    gap: 12px !important;
+  }
+
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    padding: 12px;
+  }
+
+  .profile__avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile__name {
+    font-size: 20px;
+  }
+
+  .survey__rating-wrapper {
+    grid-template-columns: repeat(5, 40px);
+    gap: 6px;
+  }
+
+  .survey__rating-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
 }
