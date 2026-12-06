@@ -773,7 +773,7 @@ function renderSymptomsAccordion() {
         return `
                 <div class="symptom-category" data-category="${category.category}">
                     <button class="symptom-category__header ${isExpanded ? 'symptom-category__header--active' : ''}" type="button">
-                        <span class="symptom-category__arrow">${isExpanded ? "\u25BC" : "\u25B6"}</span>
+                        <span class="symptom-category__arrow">${isExpanded ? "\u25BC\uFE0E" : "\u25B6\uFE0E"}</span>
                         <span class="symptom-category__name">${category.category}</span>
                     </button>
                     ${isExpanded ? `<div class="symptom-category__items">
@@ -1217,6 +1217,7 @@ parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "initRating", ()=>initRating);
 var _storageJs = require("./storage.js");
 var _apiJs = require("./api.js");
+var _medicationsJs = require("./medications.js");
 const greenImg = new URL(require("9de5a0c576d60f4c")).href;
 const yellowImg = new URL(require("a11c6599eb1cb125")).href;
 const redImg = new URL(require("a7ad1ed838f67865")).href;
@@ -1283,7 +1284,11 @@ function attachRatingEvents() {
     submitBtn.addEventListener('click', async ()=>{
         if ((0, _storageJs.getViewDate)() !== (0, _storageJs.getTodayString)()) return;
         if (!selectedRating) {
-            alert("\u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0446\u0435\u043D\u043A\u0443 \u043E\u0442 1 \u0434\u043E 5");
+            (0, _medicationsJs.showMedicationModal)({
+                title: "\u041E\u0446\u0435\u043D\u043A\u0430 \u043D\u0435 \u0432\u044B\u0431\u0440\u0430\u043D\u0430",
+                message: "\u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043E\u0446\u0435\u043D\u043A\u0443 \u043E\u0442 1 \u0434\u043E 5",
+                confirmText: "\u041F\u043E\u043D\u044F\u0442\u043D\u043E"
+            });
             return;
         }
         const today = (0, _storageJs.getTodayString)();
@@ -1358,7 +1363,7 @@ function enableSubmitButton() {
     submitBtn.style.cssText = '';
 }
 
-},{"./storage.js":"fA7Ny","./api.js":"4Mmna","9de5a0c576d60f4c":"iSLt7","a11c6599eb1cb125":"6qZqj","a7ad1ed838f67865":"9VmPj","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4Mmna":[function(require,module,exports,__globalThis) {
+},{"./storage.js":"fA7Ny","./api.js":"4Mmna","9de5a0c576d60f4c":"iSLt7","a11c6599eb1cb125":"6qZqj","a7ad1ed838f67865":"9VmPj","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./medications.js":"2SNZz"}],"4Mmna":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "api", ()=>api);
@@ -1533,6 +1538,10 @@ module.exports = module.bundle.resolve("bad_red_main.3277a506.png") + "?" + Date
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // ========================================
+// МОДАЛЬНОЕ ОКНО (встроено в файл)
+// ========================================
+parcelHelpers.export(exports, "showMedicationModal", ()=>showMedicationModal);
+// ========================================
 // ОСНОВНОЙ КОД
 // ========================================
 parcelHelpers.export(exports, "initMedications", ()=>initMedications);
@@ -1588,9 +1597,6 @@ function getBadgeText(takenCount, totalCount) {
     }
     return `${takenCount}/${totalCount} ${suffix}`;
 }
-// ========================================
-// МОДАЛЬНОЕ ОКНО (встроено в файл)
-// ========================================
 function showMedicationModal({ title = "\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0435", message = '', confirmText = "\u041F\u043E\u043D\u044F\u0442\u043D\u043E" } = {}) {
     return new Promise((resolve)=>{
         const oldOverlay = document.querySelector('.med-modal-overlay');
@@ -2017,7 +2023,7 @@ async function initForecast() {
     }
     document.querySelector('.report__card')?.addEventListener('click', (e)=>{
         e.preventDefault();
-        alert("\u041E\u0442\u0447\u0451\u0442 \u0441 \u043F\u0440\u043E\u0433\u043D\u043E\u0437\u043E\u043C \u0441\u043A\u043E\u0440\u043E \u0431\u0443\u0434\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D");
+        showForecastReportModal();
     });
     await loadWeatherFromAPI();
     updateForecastData();
@@ -2043,6 +2049,65 @@ function updateForecastData() {
     });
     document.querySelectorAll('.expert__text').forEach((el, i)=>{
         if (forecastData.expertAdvice[i]) el.textContent = forecastData.expertAdvice[i];
+    });
+}
+// ========================================
+// МОДАЛЬНОЕ ОКНО "ОТЧЁТ С ПРОГНОЗОМ"
+// ========================================
+function showForecastReportModal() {
+    return new Promise((resolve)=>{
+        const oldOverlay = document.querySelector('.forecast-report-modal-overlay');
+        if (oldOverlay) oldOverlay.remove();
+        const overlay = document.createElement('div');
+        overlay.className = 'forecast-report-modal-overlay';
+        overlay.innerHTML = `
+            <div class="forecast-report-modal">
+                <button class="forecast-report-modal__close" type="button" aria-label="\u{417}\u{430}\u{43A}\u{440}\u{44B}\u{442}\u{44C}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="forecast-report-modal__body">
+                    <div class="forecast-report-modal__icon">\u{1F4CA}</div>
+                    <h3 class="forecast-report-modal__title">\u{41E}\u{442}\u{447}\u{451}\u{442} \u{441} \u{43F}\u{440}\u{43E}\u{433}\u{43D}\u{43E}\u{437}\u{43E}\u{43C} \u{432} \u{440}\u{430}\u{437}\u{440}\u{430}\u{431}\u{43E}\u{442}\u{43A}\u{435}</h3>
+                    <p class="forecast-report-modal__message">
+                        \u{41F}\u{440}\u{438}\u{43D}\u{43E}\u{441}\u{438}\u{43C} \u{441}\u{432}\u{43E}\u{438} \u{438}\u{437}\u{432}\u{438}\u{43D}\u{435}\u{43D}\u{438}\u{44F} \u{2014} \u{444}\u{443}\u{43D}\u{43A}\u{446}\u{438}\u{44F} \u{441}\u{43A}\u{430}\u{447}\u{438}\u{432}\u{430}\u{43D}\u{438}\u{44F} \u{43E}\u{442}\u{447}\u{451}\u{442}\u{430} \u{441} \u{43F}\u{440}\u{43E}\u{433}\u{43D}\u{43E}\u{437}\u{43E}\u{43C} \u{441}\u{43A}\u{43E}\u{440}\u{43E} \u{431}\u{443}\u{434}\u{435}\u{442} \u{434}\u{43E}\u{441}\u{442}\u{443}\u{43F}\u{43D}\u{430}.
+                        \u{41C}\u{44B} \u{440}\u{430}\u{431}\u{43E}\u{442}\u{430}\u{435}\u{43C} \u{43D}\u{430}\u{434} \u{442}\u{435}\u{43C}, \u{447}\u{442}\u{43E}\u{431}\u{44B} \u{432}\u{44B} \u{43C}\u{43E}\u{433}\u{43B}\u{438} \u{43F}\u{43E}\u{43B}\u{443}\u{447}\u{430}\u{442}\u{44C} \u{43F}\u{43E}\u{434}\u{440}\u{43E}\u{431}\u{43D}\u{44B}\u{439} \u{43F}\u{440}\u{43E}\u{433}\u{43D}\u{43E}\u{437} \u{430}\u{43B}\u{43B}\u{435}\u{440}\u{433}\u{438}\u{447}\u{435}\u{441}\u{43A}\u{43E}\u{439} \u{430}\u{43A}\u{442}\u{438}\u{432}\u{43D}\u{43E}\u{441}\u{442}\u{438} \u{43D}\u{430} \u{43D}\u{435}\u{434}\u{435}\u{43B}\u{44E} \u{432}\u{43F}\u{435}\u{440}\u{451}\u{434}.
+                    </p>
+                </div>
+                <div class="forecast-report-modal__buttons">
+                    <button class="forecast-report-modal__btn forecast-report-modal__btn--confirm" data-action="confirm">
+                        \u{41F}\u{43E}\u{43D}\u{44F}\u{442}\u{43D}\u{43E}
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(()=>{
+            overlay.classList.add('forecast-report-modal-overlay--active');
+        });
+        const close = ()=>{
+            overlay.classList.remove('forecast-report-modal-overlay--active');
+            setTimeout(()=>{
+                overlay.remove();
+                document.body.style.overflow = '';
+            }, 300);
+            resolve(true);
+        };
+        overlay.querySelector('.forecast-report-modal__close').addEventListener('click', close);
+        overlay.querySelector('[data-action="confirm"]').addEventListener('click', close);
+        overlay.addEventListener('click', (e)=>{
+            if (e.target === overlay) close();
+        });
+        const handleEscape = (e)=>{
+            if (e.key === 'Escape') {
+                close();
+                document.removeEventListener('keydown', handleEscape);
+            }
+        };
+        document.addEventListener('keydown', handleEscape);
     });
 }
 
@@ -3868,7 +3933,7 @@ function setupActiveSurvey(ratingBtns, checkboxes, submitBtn, messageEl) {
     });
 }
 // ========================================
-// NOTIFICATION API
+// NOTIFICATION SETTINGS — ИСПРАВЛЕНО ДЛЯ МОБИЛЬНЫХ
 // ========================================
 function initNotificationSettings() {
     const notificationToggle = Array.from(document.querySelectorAll('.toggle__input')).find((toggle)=>{
@@ -3879,58 +3944,58 @@ function initNotificationSettings() {
         console.warn('settings.js: toggle "\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F" \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D');
         return;
     }
-    if (window.location.protocol === 'file:') {
-        console.warn("settings.js: Notification API \u043D\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 file://");
-        notificationToggle.addEventListener('change', async (e)=>{
-            if (e.target.checked) {
-                e.target.checked = false;
-                await showSettingsAlert("\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B", "\u0417\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u0441\u0430\u0439\u0442 \u0447\u0435\u0440\u0435\u0437 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 (localhost) \u0438\u043B\u0438 HTTPS.");
-            }
-        });
-        return;
-    }
-    if (!('Notification' in window)) {
-        notificationToggle.disabled = true;
-        notificationToggle.checked = false;
-        return;
-    }
-    const currentPermission = Notification.permission;
-    if (currentPermission === 'granted') {
-        notificationToggle.checked = true;
-        localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", 'true');
-    } else if (currentPermission === 'denied') {
-        notificationToggle.checked = false;
-        notificationToggle.disabled = true;
-        localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", 'false');
-    }
+    // 1. Восстанавливаем состояние из localStorage
+    const savedState = localStorage.getItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F");
+    if (savedState === 'true') notificationToggle.checked = true;
+    // 2. Проверяем, доступен ли Notification API
+    const isNotificationAPISupported = 'Notification' in window;
+    // 3. Обработчик для клика (десктоп)
     notificationToggle.addEventListener('change', async (e)=>{
-        const isEnabled = e.target.checked;
-        if (isEnabled) try {
+        const isChecked = e.target.checked;
+        localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", isChecked);
+        console.log("\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F:", isChecked ? "\u0432\u043A\u043B\u044E\u0447\u0435\u043D\u044B" : "\u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B");
+        // Если API доступен и пользователь включил — запрашиваем разрешение
+        if (isChecked && isNotificationAPISupported && Notification.permission === 'default') try {
             const permission = await Notification.requestPermission();
-            if (permission === 'granted') {
-                localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", 'true');
-                sendTestNotification();
-            } else {
+            if (permission === 'granted') sendTestNotification();
+            else {
+                // Пользователь запретил — отключаем toggle
                 e.target.checked = false;
                 localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", 'false');
-                if (permission === 'denied') {
-                    e.target.disabled = true;
-                    await showSettingsAlert("\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043D\u044B", "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0438\u0445 \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430.");
-                }
+                await showSettingsAlert("\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043D\u044B", "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0438\u0445 \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430.");
             }
         } catch (err) {
             console.error("\u041E\u0448\u0438\u0431\u043A\u0430 \u0437\u0430\u043F\u0440\u043E\u0441\u0430 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u044F:", err);
             e.target.checked = false;
         }
-        else localStorage.setItem("setting_\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F", 'false');
+        // Если API недоступен (iOS Safari) — просто сохраняем локальную настройку
+        if (isChecked && !isNotificationAPISupported) console.log("Notification API \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D, \u043D\u043E \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0430 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E");
     });
+    // 4. Обработчик для touch (мобильные iOS/Android)
+    notificationToggle.addEventListener('touchend', (e)=>{
+        // Предотвращаем двойное срабатывание (touch + click)
+        e.preventDefault();
+        notificationToggle.checked = !notificationToggle.checked;
+        // Вручную вызываем событие change
+        notificationToggle.dispatchEvent(new Event('change'));
+    });
+    // 5. Убираем задержку 300ms на iOS
+    notificationToggle.style.touchAction = 'manipulation';
+    // 6. Увеличиваем область клика
+    const toggleLabel = notificationToggle.closest('.toggle');
+    if (toggleLabel) {
+        toggleLabel.style.minWidth = '50px';
+        toggleLabel.style.minHeight = '28px';
+        toggleLabel.style.cursor = 'pointer';
+        toggleLabel.style.touchAction = 'manipulation';
+    }
 }
 function sendTestNotification() {
-    if (Notification.permission !== 'granted') return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
     const notification = new Notification("\uD83C\uDF3F \u0412\u0440\u0435\u043C\u044F \u0426\u0432\u0435\u0441\u0442\u0438", {
         body: "\u0423\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u044F \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442! \u0412\u044B \u0431\u0443\u0434\u0435\u0442\u0435 \u043F\u043E\u043B\u0443\u0447\u0430\u0442\u044C \u043E\u043F\u043E\u0432\u0435\u0449\u0435\u043D\u0438\u044F \u043E \u0432\u044B\u0441\u043E\u043A\u043E\u0439 \u043A\u043E\u043D\u0446\u0435\u043D\u0442\u0440\u0430\u0446\u0438\u0438 \u043F\u044B\u043B\u044C\u0446\u044B.",
-        icon: 'assets/logo.png',
-        badge: 'assets/badge.png',
+        icon: '/assets/logo.png',
+        badge: '/assets/badge.png',
         tag: 'test-notification',
         requireInteraction: false
     });

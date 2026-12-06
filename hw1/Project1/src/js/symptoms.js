@@ -18,7 +18,7 @@ export function renderSymptomsAccordion() {
             return `
                 <div class="symptom-category" data-category="${category.category}">
                     <button class="symptom-category__header ${isExpanded ? 'symptom-category__header--active' : ''}" type="button">
-                        <span class="symptom-category__arrow">${isExpanded ? '▼' : '▶'}</span>
+                        <span class="symptom-category__arrow">${isExpanded ? '▼\uFE0E' : '▶\uFE0E'}</span>
                         <span class="symptom-category__name">${category.category}</span>
                     </button>
                     ${

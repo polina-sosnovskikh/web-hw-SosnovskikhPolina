@@ -411,7 +411,7 @@ function setupActiveSurvey(ratingBtns, checkboxes, submitBtn, messageEl) {
 }
 
 // ========================================
-// NOTIFICATION API
+// NOTIFICATION SETTINGS — ИСПРАВЛЕНО ДЛЯ МОБИЛЬНЫХ
 // ========================================
 function initNotificationSettings() {
     const notificationToggle = Array.from(document.querySelectorAll('.toggle__input')).find(toggle => {
@@ -424,69 +424,83 @@ function initNotificationSettings() {
         return;
     }
 
-    if (window.location.protocol === 'file:') {
-        console.warn('settings.js: Notification API не работает через file://');
-        notificationToggle.addEventListener('change', async (e) => {
-            if (e.target.checked) {
-                e.target.checked = false;
-                await showSettingsAlert('Уведомления недоступны', 'Запустите сайт через локальный сервер (localhost) или HTTPS.');
-            }
-        });
-        return;
-    }
-
-    if (!('Notification' in window)) {
-        notificationToggle.disabled = true;
-        notificationToggle.checked = false;
-        return;
-    }
-
-    const currentPermission = Notification.permission;
-    if (currentPermission === 'granted') {
+    // 1. Восстанавливаем состояние из localStorage
+    const savedState = localStorage.getItem('setting_Уведомления');
+    if (savedState === 'true') {
         notificationToggle.checked = true;
-        localStorage.setItem('setting_Уведомления', 'true');
-    } else if (currentPermission === 'denied') {
-        notificationToggle.checked = false;
-        notificationToggle.disabled = true;
-        localStorage.setItem('setting_Уведомления', 'false');
     }
 
+    // 2. Проверяем, доступен ли Notification API
+    const isNotificationAPISupported = 'Notification' in window;
+    
+    // 3. Обработчик для клика (десктоп)
     notificationToggle.addEventListener('change', async (e) => {
-        const isEnabled = e.target.checked;
-        if (isEnabled) {
+        const isChecked = e.target.checked;
+        localStorage.setItem('setting_Уведомления', isChecked);
+        console.log('Уведомления:', isChecked ? 'включены' : 'выключены');
+
+        // Если API доступен и пользователь включил — запрашиваем разрешение
+        if (isChecked && isNotificationAPISupported && Notification.permission === 'default') {
             try {
                 const permission = await Notification.requestPermission();
                 if (permission === 'granted') {
-                    localStorage.setItem('setting_Уведомления', 'true');
                     sendTestNotification();
                 } else {
+                    // Пользователь запретил — отключаем toggle
                     e.target.checked = false;
                     localStorage.setItem('setting_Уведомления', 'false');
-                    if (permission === 'denied') {
-                        e.target.disabled = true;
-                        await showSettingsAlert('Уведомления заблокированы', 'Разрешите их в настройках браузера.');
-                    }
+                    await showSettingsAlert('Уведомления заблокированы', 'Разрешите их в настройках браузера.');
                 }
             } catch (err) {
                 console.error('Ошибка запроса разрешения:', err);
                 e.target.checked = false;
             }
-        } else {
-            localStorage.setItem('setting_Уведомления', 'false');
+        }
+
+        // Если API недоступен (iOS Safari) — просто сохраняем локальную настройку
+        if (isChecked && !isNotificationAPISupported) {
+            console.log('Notification API недоступен, но настройка сохранена локально');
         }
     });
+
+    // 4. Обработчик для touch (мобильные iOS/Android)
+    notificationToggle.addEventListener('touchend', (e) => {
+        // Предотвращаем двойное срабатывание (touch + click)
+        e.preventDefault();
+        notificationToggle.checked = !notificationToggle.checked;
+        
+        // Вручную вызываем событие change
+        notificationToggle.dispatchEvent(new Event('change'));
+    });
+
+    // 5. Убираем задержку 300ms на iOS
+    notificationToggle.style.touchAction = 'manipulation';
+    
+    // 6. Увеличиваем область клика
+    const toggleLabel = notificationToggle.closest('.toggle');
+    if (toggleLabel) {
+        toggleLabel.style.minWidth = '50px';
+        toggleLabel.style.minHeight = '28px';
+        toggleLabel.style.cursor = 'pointer';
+        toggleLabel.style.touchAction = 'manipulation';
+    }
 }
 
 function sendTestNotification() {
-    if (Notification.permission !== 'granted') return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    
     const notification = new Notification('🌿 Время Цвести', {
         body: 'Уведомления работают! Вы будете получать оповещения о высокой концентрации пыльцы.',
-        icon: 'assets/logo.png',
-        badge: 'assets/badge.png',
+        icon: '/assets/logo.png',
+        badge: '/assets/badge.png',
         tag: 'test-notification',
         requireInteraction: false,
     });
-    notification.onclick = () => { window.focus(); notification.close(); };
+    
+    notification.onclick = () => { 
+        window.focus(); 
+        notification.close(); 
+    };
 }
 
 // ========================================

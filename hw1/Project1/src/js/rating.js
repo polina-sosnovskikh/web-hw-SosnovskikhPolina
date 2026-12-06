@@ -1,5 +1,6 @@
 import { saveDayData, getTodayString, getDayData, getViewDate } from './storage.js';
 import { api } from './api.js';
+import { showMedicationModal } from './medications.js';
 
 const greenImg = new URL('../assets/good_green_main.png', import.meta.url).href;
 const yellowImg = new URL('../assets/med_yellow_main.png', import.meta.url).href;
@@ -75,10 +76,14 @@ function attachRatingEvents() {
 
   submitBtn.addEventListener('click', async () => {
     if (getViewDate() !== getTodayString()) return;
-    if (!selectedRating) {
-      alert('Пожалуйста, выберите оценку от 1 до 5');
-      return;
-    }
+if (!selectedRating) {
+    showMedicationModal({
+        title: 'Оценка не выбрана',
+        message: 'Пожалуйста, выберите оценку от 1 до 5',
+        confirmText: 'Понятно'
+    });
+    return;
+}
 
     const today = getTodayString();
 
@@ -157,3 +162,4 @@ function enableSubmitButton() {
   submitBtn.textContent = 'Готово';
   submitBtn.style.cssText = '';
 }
+

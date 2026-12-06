@@ -69,6 +69,21 @@ body {
   line-height: 1.5;
 }
 
+/* Глобальный сброс стилей iOS для кнопок */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Сброс синего цвета ссылок и кнопок на iOS */
+a, button {
+  -webkit-tap-highlight-color: var(--чёрный);
+}
+
 /* ========================================
    MAIN - HEADER & NAVIGATION
    ======================================== */
@@ -1848,4 +1863,123 @@ datalist {
 
 .survey__completed-message[style*="display: block"] {
     display: block !important;
+}
+
+@media (max-width: 768px) {
+  .medication-add-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .medication-add-form__time {
+    width: 100%;
+    max-width: 140px;   /* ← ограничиваем ширину */
+    text-align: center;
+  }
+
+  .medication-add-form__btn {
+    width: 100%;
+  }
+}
+
+/* Исправление отступов на мобильных для настроек */
+@media (max-width: 768px) {
+  .main {
+    padding: 16px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .settings-profile,
+  .settings-interact {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Карточки настроек на всю ширину */
+  .profile,
+  .allergens,
+  .settings-menu,
+  .contact-support,
+  .survey {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Исправление кнопок в модалке настроек на мобильных */
+@media (max-width: 768px) {
+  .settings-modal__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .settings-modal__btn {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: var(--радиус-средний, 12px);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 1px solid var(--серый, #cbd5e1);
+  }
+
+  .settings-modal__btn--cancel {
+    background-color: var(--белый, #fff);
+    color: var(--чёрный, #454e4a);
+    border: 1px solid var(--серый, #cbd5e1);
+  }
+
+  .settings-modal__btn--confirm {
+    background-color: var(--мятный, #5ed6a2);
+    color: var(--белый, #fff);
+    border: none;
+  }
+
+  /* Фикс для инпута в модалке */
+  .settings-modal__input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--мятный, #5ed6a2);
+    border-radius: var(--радиус-средний, 12px);
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+  }
+}
+
+/* Увеличиваем область клика toggle на мобильных */
+@media (max-width: 768px) {
+    .toggle {
+        min-width: 50px;
+        min-height: 28px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+    
+    .toggle__input {
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    
+    .toggle__slider {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+}
+
+/* Убираем синий цвет у toggle на iOS */
+.toggle__input:checked + .toggle__slider {
+    -webkit-appearance: none;
+    appearance: none;
 }

@@ -55,6 +55,15 @@ body {
   line-height: 1.5;
 }
 
+button, input[type="button"], input[type="submit"], input[type="reset"] {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a, button {
+  -webkit-tap-highlight-color: var(--чёрный);
+}
+
 .header {
   background-color: var(--жёлтый);
   padding: var(--отступ-средний) var(--отступ-большой);
@@ -3999,5 +4008,104 @@ datalist {
 
 .survey__completed-message[style*="display: block"] {
   display: block !important;
+}
+
+@media (width <= 768px) {
+  .medication-add-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .medication-add-form__time {
+    text-align: center;
+    width: 100%;
+    max-width: 140px;
+  }
+
+  .medication-add-form__btn {
+    width: 100%;
+  }
+
+  .main {
+    padding: 16px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .settings-profile, .settings-interact {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .profile, .allergens, .settings-menu, .contact-support, .survey {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .settings-modal__buttons {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    display: flex;
+  }
+
+  .settings-modal__btn {
+    border-radius: var(--радиус-средний, 12px);
+    cursor: pointer;
+    appearance: none;
+    border: 1px solid var(--серый, #cbd5e1);
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .settings-modal__btn--cancel {
+    background-color: var(--белый, #fff);
+    color: var(--чёрный, #454e4a);
+    border: 1px solid var(--серый, #cbd5e1);
+  }
+
+  .settings-modal__btn--confirm {
+    background-color: var(--мятный, #5ed6a2);
+    color: var(--белый, #fff);
+    border: none;
+  }
+
+  .settings-modal__input {
+    border: 1px solid var(--мятный, #5ed6a2);
+    border-radius: var(--радиус-средний, 12px);
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .toggle {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-width: 50px;
+    min-height: 28px;
+  }
+
+  .toggle__input {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .toggle__slider {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.toggle__input:checked + .toggle__slider {
+  appearance: none;
 }
 /*# sourceMappingURL=community.259e1fe5.css.map */

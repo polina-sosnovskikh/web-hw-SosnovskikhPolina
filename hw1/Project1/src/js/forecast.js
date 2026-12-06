@@ -55,8 +55,8 @@ export async function initForecast() {
     }
 
     document.querySelector('.report__card')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert('Отчёт с прогнозом скоро будет доступен');
+         e.preventDefault();
+    showForecastReportModal();  
     });
 
     await loadWeatherFromAPI();
@@ -87,4 +87,67 @@ function updateForecastData() {
 
     document.querySelectorAll('.community__text').forEach((el, i) => { if (forecastData.community[i]) el.textContent = forecastData.community[i]; });
     document.querySelectorAll('.expert__text').forEach((el, i) => { if (forecastData.expertAdvice[i]) el.textContent = forecastData.expertAdvice[i]; });
+}
+
+// ========================================
+// МОДАЛЬНОЕ ОКНО "ОТЧЁТ С ПРОГНОЗОМ"
+// ========================================
+function showForecastReportModal() {
+    return new Promise((resolve) => {
+        const oldOverlay = document.querySelector('.forecast-report-modal-overlay');
+        if (oldOverlay) oldOverlay.remove();
+
+        const overlay = document.createElement('div');
+        overlay.className = 'forecast-report-modal-overlay';
+        overlay.innerHTML = `
+            <div class="forecast-report-modal">
+                <button class="forecast-report-modal__close" type="button" aria-label="Закрыть">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="forecast-report-modal__body">
+                    <div class="forecast-report-modal__icon">📊</div>
+                    <h3 class="forecast-report-modal__title">Отчёт с прогнозом в разработке</h3>
+                    <p class="forecast-report-modal__message">
+                        Приносим свои извинения — функция скачивания отчёта с прогнозом скоро будет доступна.
+                        Мы работаем над тем, чтобы вы могли получать подробный прогноз аллергической активности на неделю вперёд.
+                    </p>
+                </div>
+                <div class="forecast-report-modal__buttons">
+                    <button class="forecast-report-modal__btn forecast-report-modal__btn--confirm" data-action="confirm">
+                        Понятно
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+        document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+            overlay.classList.add('forecast-report-modal-overlay--active');
+        });
+
+        const close = () => {
+            overlay.classList.remove('forecast-report-modal-overlay--active');
+            setTimeout(() => {
+                overlay.remove();
+                document.body.style.overflow = '';
+            }, 300);
+            resolve(true);
+        };
+
+        overlay.querySelector('.forecast-report-modal__close').addEventListener('click', close);
+        overlay.querySelector('[data-action="confirm"]').addEventListener('click', close);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+
+        const handleEscape = (e) => {
+            if (e.key === 'Escape') {
+                close();
+                document.removeEventListener('keydown', handleEscape);
+            }
+        };
+        document.addEventListener('keydown', handleEscape);
+    });
 }

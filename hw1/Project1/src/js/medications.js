@@ -1,5 +1,6 @@
 import { getDayData, saveDayData, getTodayString, formatDate, getViewDate } from './storage.js';
 
+
 // ========================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 // ========================================
@@ -49,7 +50,10 @@ function getBadgeText(takenCount, totalCount) {
 // ========================================
 // МОДАЛЬНОЕ ОКНО (встроено в файл)
 // ========================================
-function showMedicationModal({ title = 'Уведомление', message = '', confirmText = 'Понятно' } = {}) {
+
+
+
+export function showMedicationModal({ title = 'Уведомление', message = '', confirmText = 'Понятно' } = {}) {
     return new Promise((resolve) => {
         const oldOverlay = document.querySelector('.med-modal-overlay');
         if (oldOverlay) oldOverlay.remove();
