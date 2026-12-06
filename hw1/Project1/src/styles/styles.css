@@ -2216,3 +2216,126 @@ button {
     font-size: 14px;
   }
 }
+
+/* ========================================
+   ФИКС ЧЕКБОКСОВ СИМПТОМОВ НА iOS
+   ======================================== */
+
+/* Родитель — не даёт чекбоксу растянуть себя */
+.symptom-item {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Сам чекбокс — убираем системный рендер iOS */
+.symptom-item__checkbox {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid var(--серый) !important;
+  border-radius: 4px !important;
+  background-color: var(--белый) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  outline: none !important;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Состояние "отмечено" — мятный фон */
+.symptom-item__checkbox:checked {
+  background-color: var(--мятный) !important;
+  border-color: var(--мятный) !important;
+}
+
+/* Галочка через псевдоэлемент */
+.symptom-item__checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--белый);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Убираем синий outline при фокусе на iOS */
+.symptom-item__checkbox:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.symptom-item__checkbox:focus-visible {
+  outline: 2px solid var(--мятный) !important;
+  outline-offset: 2px;
+}
+
+/* То же самое для чекбоксов опроса (survey) */
+.survey__checkbox-input {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  border: 2px solid var(--серый) !important;
+  border-radius: 4px !important;
+  background-color: var(--белый) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.survey__checkbox-input:checked {
+  background-color: var(--мятный) !important;
+  border-color: var(--мятный) !important;
+}
+
+.survey__checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--белый);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.survey__checkbox-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Чекбоксы в лекарствах — тоже фиксим */
+.medication-item__checkbox {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.medication-item__input {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
