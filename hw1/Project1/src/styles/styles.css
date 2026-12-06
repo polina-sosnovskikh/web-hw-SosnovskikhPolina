@@ -2339,3 +2339,111 @@ button {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+
+/* ========================================
+   ФИКС РАСТЯГИВАНИЯ СТРОКИ СИМПТОМА НА iOS
+   ======================================== */
+
+/* Родительский контейнер — обрезает всё, что выходит за границы */
+.symptom-category__items {
+  overflow: hidden !important;
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Сама строка симптома — не выходит за границы */
+.symptom-item {
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-right: 0 !important;
+  padding-right: 12px !important;
+  border-radius: 8px !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+  position: relative !important;
+}
+
+/* Убираем системную подсветку iOS на всех уровнях */
+.symptom-category,
+.symptom-category__header,
+.symptom-category__items,
+.symptom-item {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Возвращаем выделение текста внутри строки */
+.symptom-item__name {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Чекбокс — жёсткие размеры, не растягивается */
+.symptom-item__checkbox {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 2px solid var(--серый) !important;
+  border-radius: 4px !important;
+  background-color: var(--белый) !important;
+  position: relative !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.symptom-item__checkbox:checked {
+  background-color: var(--мятный) !important;
+  border-color: var(--мятный) !important;
+}
+
+.symptom-item__checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--белый);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Если в JS добавляется класс с жёлтым фоном при выборе — ограничиваем его */
+.symptom-item--active,
+.symptom-item.selected,
+.symptom-item.highlighted {
+  background-color: var(--жёлтый-светлый) !important;
+  border-radius: 8px !important;
+  margin-right: 0 !important;
+  padding-right: 12px !important;
+}
+
+/* На мобильных — дополнительные ограничения */
+@media (max-width: 768px) {
+  .symptom-category {
+    overflow: hidden !important;
+    border-radius: 8px !important;
+  }
+  
+  .symptom-category__items {
+    padding: 8px 8px 16px !important;
+  }
+  
+  .symptom-item {
+    padding: 8px !important;
+    margin: 0 !important;
+  }
+}
